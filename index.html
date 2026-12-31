@@ -97,7 +97,7 @@
     <div id="spark-container" class="fixed inset-0 pointer-events-none z-0 overflow-hidden"></div>
 
     <!-- Sound Toggle -->
-    <button id="sound-toggle" onclick="toggleAudio()"
+    <button id="sound-toggle" type="button" onclick="toggleAudio()"
             class="fixed top-4 right-4 z-50 bg-white/15 hover:bg-white/25 backdrop-blur-md text-amber-200 px-3.5 py-2.5 rounded-full border border-white/25 transition flex items-center gap-2 text-xs font-bold">
         <i id="sound-icon" class="fa-solid fa-volume-high"></i>
         <span id="sound-label" class="hidden sm:inline">Sound On</span>
@@ -115,21 +115,22 @@
             Enter the special date when we started talking to unlock your surprise:
         </p>
 
-        <form onsubmit="unlockSite(event)" class="space-y-4">
+        <div class="space-y-4">
             <input id="password-input" type="text" placeholder="d/m/yyyy"
                    autocomplete="off"
+                   onkeydown="if (event.key === 'Enter') { event.preventDefault(); unlockSite(); }"
                    class="w-full text-center tracking-widest text-lg font-bold px-4 py-3 rounded-2xl bg-white/15 border border-white/25 text-white placeholder-pink-100/50 focus:outline-none focus:ring-2 focus:ring-amber-300">
             <p class="text-xs text-amber-200/85 italic">
                 💡 Hint: It's the day our story started ❤️ (e.g. d/m/yyyy)
             </p>
-            <p id="password-error" class="text-xs text-rose-300 font-bold h-4 hidden">
+            <p id="password-error" class="text-xs text-rose-300 font-bold min-h-[1rem] hidden">
                 Hmm, try the date we started talking! ❤️
             </p>
-            <button type="submit"
+            <button type="button" id="unlock-btn" onclick="unlockSite()"
                     class="glow-btn w-full py-3.5 bg-gradient-to-r from-amber-400 via-rose-500 to-pink-500 text-white font-extrabold text-base rounded-full">
                 Unlock Surprise 🔓
             </button>
-        </form>
+        </div>
     </section>
 
     <!-- MAIN CONTENT (HIDDEN UNTIL UNLOCKED) -->
@@ -167,4 +168,246 @@
             <!-- Your Arabic Message -->
             <div class="glass-arabic-box rounded-2xl p-5 sm:p-6 space-y-3">
                 <p class="font-arabic text-lg sm:text-2xl text-amber-100 leading-loose font-bold text-center" dir="rtl">
-                    مهما حصل بيننا اعرف دايما ان انا دايما هفضل بحبك ودايما انت اختياري الاول والاخير يا سلمى وعارف برده ان انا كده كذلك بالنسبه لك ان شاء الله يعني ف اتمنى ان افضل في قلبك في سنه 2027 واعرفك ان الخمس سنين اللي فاتوا بجد كانوا احسن خمس سنين عدوا عليا في حياتي عشان وجودك جنبي، وجودك جنبي علمني حاجات كتير، علمني ازاي ابقى انسان كويس، علمني اتعامل مع الناس ازاي، علمني اهتم بنفسي، علمني بجد علمني ازاي احب لان انت اول حب ليا. معلش لو انا ساعات بضايقك غصب عني او بقول كلام يضايقك او اي حاجه زي كده حقك عليا انا اسف بجد والله بس صدقيني صدقيني ما بيكونش قصدي اقول اي حاجه. انت حبي
+                    مهما حصل بيننا اعرف دايما ان انا دايما هفضل بحبك ودايما انت اختياري الاول والاخير يا سلمى وعارف برده ان انا كده كذلك بالنسبه لك ان شاء الله يعني ف اتمنى ان افضل في قلبك في سنه 2027 واعرفك ان الخمس سنين اللي فاتوا بجد كانوا احسن خمس سنين عدوا عليا في حياتي عشان وجودك جنبي، وجودك جنبي علمني حاجات كتير، علمني ازاي ابقى انسان كويس، علمني اتعامل مع الناس ازاي، علمني اهتم بنفسي، علمني بجد علمني ازاي احب لان انت اول حب ليا. معلش لو انا ساعات بضايقك غصب عني او بقول كلام يضايقك او اي حاجه زي كده حقك عليا انا اسف بجد والله بس صدقيني صدقيني ما بيكونش قصدي اقول اي حاجه. انت حبي الاول والاخير يا سلمى وهتفضلي دايما حبي الاول والاخير. ان شاء الله ربنا يكتبنا لبعض واسف بجد لو انا زعلتك في اي وقت او ضايقتك بكلامي واتمنى حبنا يدوم للأبد واتمنى اني افضل في قلبك على طول وان ربنا يكتبنا لبعض ان شاء الله. لاف يو سو ماتش. ❤️✨
+                </p>
+            </div>
+
+            <div class="pt-1">
+                <h2 class="font-cursive text-3xl text-pink-200 font-bold">
+                    Ready for another year &amp; 1/1 together? 🥂
+                </h2>
+                <p id="dodge-hint" class="text-xs text-amber-200/80 mt-1 h-4 italic opacity-0 transition-opacity">
+                    No skipping our midnight anniversary toast! 😉
+                </p>
+            </div>
+
+            <!-- Interactive Buttons -->
+            <div class="relative pt-2 pb-4 flex flex-col sm:flex-row items-center justify-center gap-4 min-h-[84px]">
+                <button id="celebrate-btn" type="button" onclick="celebrateNow()"
+                        class="glow-btn px-8 py-3.5 bg-gradient-to-r from-amber-400 via-rose-500 to-pink-500 text-white font-extrabold text-lg rounded-full flex items-center justify-center gap-2 w-full sm:w-auto z-20">
+                    <i class="fa-solid fa-champagne-glasses"></i> Happy Anniversary &amp; 2027! 🎉
+                </button>
+
+                <button id="dodge-btn" type="button"
+                        class="px-7 py-3.5 bg-white/15 hover:bg-white/25 text-pink-100 font-bold text-base rounded-full border border-white/25 w-full sm:w-auto sm:static z-30">
+                    Sleep Early 😴
+                </button>
+            </div>
+        </div>
+
+        <!-- CELEBRATION STATE -->
+        <div id="celebrate-view" class="hidden space-y-6 py-4">
+            <div class="text-6xl animate-bounce">🥂🎆❤️</div>
+            <h1 class="font-cursive text-5xl font-bold text-amber-300">
+                Happy 1/1, Salma!
+            </h1>
+            <div class="bg-white/10 rounded-2xl p-6 text-pink-50 space-y-3 border border-white/15">
+                <p class="text-lg font-bold text-amber-200">
+                    Anniversary &amp; 2027 wish locked in! I just got your ping. 📲
+                </p>
+                <p class="font-arabic text-xl font-bold text-amber-300 pt-1" dir="rtl">
+                    اتمنى حبنا يدوم للأبد واتمنى اني افضل في قلبك على طول وان ربنا يكتبنا لبعض ان شاء الله. ❤️✨
+                </p>
+            </div>
+            <button type="button" onclick="resetCelebrate()" class="px-6 py-2.5 bg-white/15 hover:bg-white/25 text-amber-200 font-bold text-sm rounded-full transition">
+                <i class="fa-solid fa-rotate-left mr-1"></i> Read Again
+            </button>
+        </div>
+    </main>
+
+    <script>
+        let audioEnabled = true;
+
+        function unlockSite() {
+            const input = document.getElementById('password-input');
+            const error = document.getElementById('password-error');
+            const lockScreen = document.getElementById('lock-screen');
+            const mainContent = document.getElementById('main-content');
+
+            if (!input || !lockScreen || !mainContent) return;
+
+            const raw = input.value
+                .replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 1632))
+                .replace(/[۰-۹]/g, d => String(d.charCodeAt(0) - 1776))
+                .replace(/[／∕\\.-]/g, '/')
+                .replace(/\s+/g, '')
+                .trim();
+
+            const parts = raw.split('/').filter(Boolean);
+            let normalized = raw;
+            if (parts.length === 3) {
+                const day = String(Number(parts[0]));
+                const month = String(Number(parts[1]));
+                const year = parts[2].length === 2 ? `20${parts[2]}` : parts[2];
+                normalized = `${day}/${month}/${year}`;
+            }
+
+            if (normalized === '1/1/2022') {
+                if (error) error.classList.add('hidden');
+                lockScreen.style.display = 'none';
+                lockScreen.classList.add('hidden');
+                mainContent.classList.remove('hidden');
+                mainContent.style.display = '';
+
+                try { playPop(); } catch (e) {}
+                try {
+                    if (typeof confetti === 'function') {
+                        confetti({
+                            particleCount: 80,
+                            spread: 70,
+                            origin: { y: 0.6 },
+                            colors: ['#fbbf24', '#f472b6', '#ffffff']
+                        });
+                    }
+                } catch (e) {}
+            } else {
+                if (error) {
+                    error.textContent = `Hmm, "${input.value}" didn't unlock it — try the date we started talking! ❤️`;
+                    error.classList.remove('hidden');
+                }
+                lockScreen.classList.remove('shake');
+                void lockScreen.offsetWidth;
+                lockScreen.classList.add('shake');
+                input.value = '';
+                input.focus();
+            }
+        }
+
+        function playFanfare() {
+            if (!audioEnabled) return;
+            try {
+                const synth = new Tone.PolySynth(Tone.Synth).toDestination();
+                synth.volume.value = -6;
+                const now = Tone.now();
+                synth.triggerAttackRelease(["C5", "E5", "G5", "C6"], "8n", now);
+                synth.triggerAttackRelease(["D5", "F#5", "A5", "D6"], "8n", now + 0.18);
+                synth.triggerAttackRelease(["E5", "G5", "B5", "E6"], "4n", now + 0.36);
+            } catch (e) {}
+        }
+
+        function playPop() {
+            if (!audioEnabled) return;
+            try {
+                const synth = new Tone.MembraneSynth().toDestination();
+                synth.volume.value = -12;
+                synth.triggerAttackRelease("A4", "16n");
+            } catch (e) {}
+        }
+
+        function toggleAudio() {
+            audioEnabled = !audioEnabled;
+            document.getElementById('sound-icon').className = audioEnabled
+                ? "fa-solid fa-volume-high"
+                : "fa-solid fa-volume-xmark";
+            document.getElementById('sound-label').innerText = audioEnabled ? "Sound On" : "Muted";
+        }
+
+        // Countdown to Jan 1, 2027 00:00:00 local time
+        const targetDate = new Date(2027, 0, 1, 0, 0, 0).getTime();
+        function updateCountdown() {
+            const diff = Math.max(0, targetDate - Date.now());
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const mins = Math.floor((diff / (1000 * 60)) % 60);
+            const secs = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('cd-days').innerText = String(days).padStart(2, '0');
+            document.getElementById('cd-hours').innerText = String(hours).padStart(2, '0');
+            document.getElementById('cd-mins').innerText = String(mins).padStart(2, '0');
+            document.getElementById('cd-secs').innerText = String(secs).padStart(2, '0');
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Floating sparks
+        function createSparks() {
+            const container = document.getElementById('spark-container');
+            const icons = ['🎆', '✨', '🎇', '🥂', '💛', '⭐'];
+            for (let i = 0; i < 22; i++) {
+                const el = document.createElement('div');
+                el.className = 'floating-spark';
+                el.innerText = icons[Math.floor(Math.random() * icons.length)];
+                el.style.fontSize = `${Math.random() * 1.1 + 0.85}rem`;
+                el.style.left = `${Math.random() * 100}%`;
+                el.style.animationDuration = `${Math.random() * 5 + 6}s`;
+                el.style.animationDelay = `${Math.random() * 5}s`;
+                container.appendChild(el);
+            }
+        }
+
+        // Dodging button
+        const dodgeBtn = document.getElementById('dodge-btn');
+        const dodgeHint = document.getElementById('dodge-hint');
+        const phrases = ["Too early to sleep! 😜", "Stay up with me! 🥂", "Nope! 🎇", "Try again! ✨"];
+
+        function dodgeButton() {
+            playPop();
+            dodgeHint.classList.remove('opacity-0');
+            dodgeBtn.innerText = phrases[Math.floor(Math.random() * phrases.length)];
+            dodgeBtn.style.position = 'fixed';
+
+            const pad = 24;
+            const maxX = Math.max(pad, window.innerWidth - dodgeBtn.offsetWidth - pad);
+            const maxY = Math.max(pad, window.innerHeight - dodgeBtn.offsetHeight - pad);
+
+            dodgeBtn.style.left = `${Math.floor(Math.random() * maxX)}px`;
+            dodgeBtn.style.top = `${Math.floor(Math.random() * maxY)}px`;
+        }
+
+        dodgeBtn.addEventListener('mouseenter', dodgeButton);
+        dodgeBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            dodgeButton();
+        }, { passive: false });
+
+        // Fireworks confetti
+        function launchFireworks() {
+            const end = Date.now() + 3500;
+            (function frame() {
+                confetti({
+                    particleCount: 5,
+                    angle: 60,
+                    spread: 65,
+                    origin: { x: 0, y: 0.7 },
+                    colors: ['#fbbf24', '#f472b6', '#ffffff', '#a855f7']
+                });
+                confetti({
+                    particleCount: 5,
+                    angle: 120,
+                    spread: 65,
+                    origin: { x: 1, y: 0.7 },
+                    colors: ['#fbbf24', '#f472b6', '#ffffff', '#a855f7']
+                });
+                if (Date.now() < end) requestAnimationFrame(frame);
+            })();
+        }
+
+        function celebrateNow() {
+            playFanfare();
+            document.getElementById('invite-view').classList.add('hidden');
+            document.getElementById('celebrate-view').classList.remove('hidden');
+            launchFireworks();
+
+            fetch("https://formspree.io/f/xoewbyol", {
+                method: 'POST',
+                headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    message: "Salma celebrated 1/1 Anniversary & 2027! 🥂🎆",
+                    time: new Date().toLocaleString('en-US')
+                })
+            }).catch(() => {});
+        }
+
+        function resetCelebrate() {
+            dodgeBtn.style.position = 'static';
+            dodgeBtn.innerText = "Sleep Early 😴";
+            dodgeHint.classList.add('opacity-0');
+            document.getElementById('celebrate-view').classList.add('hidden');
+            document.getElementById('invite-view').classList.remove('hidden');
+        }
+
+        document.getElementById('unlock-btn').addEventListener('click', unlockSite);
+        window.onload = createSparks;
+    </script>
+</body>
+</html>
