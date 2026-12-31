@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year & Anniversary, Salma ✨</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Canvas Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Tone.js for Sound Effects -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: radial-gradient(circle at top, #2b1055 0%, #160b2e 45%, #090514 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .font-cursive {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .font-arabic {
+            font-family: 'Amiri', serif;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+        }
+
+        .glass-arabic-box {
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.16), rgba(244, 114, 182, 0.18));
+            border: 1px solid rgba(253, 224, 71, 0.35);
+        }
+
+        .floating-spark {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+            will-change: transform, opacity;
+            animation: riseUp 8s linear infinite;
+        }
+
+        @keyframes riseUp {
+            0% {
+                transform: translateY(105vh) scale(0.7) rotate(0deg);
+                opacity: 0.95;
+            }
+            100% {
+                transform: translateY(-12vh) scale(1.25) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .glow-btn {
+            box-shadow: 0 0 28px rgba(251, 191, 36, 0.55);
+            transition: all 0.25s ease;
+        }
+        .glow-btn:hover {
+            box-shadow: 0 0 40px rgba(244, 114, 182, 0.85);
+            transform: translateY(-2px) scale(1.03);
+        }
+
+        #dodge-btn {
+            transition: top 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+                        left 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            will-change: top, left;
+        }
+    </style>
+</head>
+<body class="relative flex items-center justify-center min-h-screen p-4 sm:p-6 text-white">
+
+    <!-- Floating Fireworks & Stars -->
+    <div id="spark-container" class="fixed inset-0 pointer-events-none z-0 overflow-hidden"></div>
+
+    <!-- Sound Toggle -->
+    <button id="sound-toggle" onclick="toggleAudio()"
+            class="fixed top-4 right-4 z-50 bg-white/15 hover:bg-white/25 backdrop-blur-md text-amber-200 px-3.5 py-2.5 rounded-full border border-white/25 transition flex items-center gap-2 text-xs font-bold">
+        <i id="sound-icon" class="fa-solid fa-volume-high"></i>
+        <span id="sound-label" class="hidden sm:inline">Sound On</span>
+    </button>
+
+    <main class="relative z-10 w-full max-w-2xl glass-card rounded-3xl p-6 sm:p-10 text-center my-auto">
+        <!-- MAIN CELEBRATION VIEW -->
+        <div id="invite-view" class="space-y-6">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-bold tracking-wider uppercase">
+                <i class="fa-solid fa-heart"></i> 1/1 Anniversary • 2027
+            </div>
+
+            <h1 class="font-cursive text-5xl sm:text-6xl font-bold text-amber-300">
+                Happy Anniversary &amp; 2027, Salma! 🎆
+            </h1>
+
+            <!-- Live Countdown to Jan 1, 2027 -->
+            <div class="grid grid-cols-4 gap-2 sm:gap-3 max-w-md mx-auto">
+                <div class="bg-white/10 rounded-2xl p-3 border border-white/15">
+                    <div id="cd-days" class="text-2xl sm:text-3xl font-extrabold text-amber-300">00</div>
+                    <div class="text-[11px] uppercase tracking-wider text-pink-100/80">Days</div>
+                </div>
+                <div class="bg-white/10 rounded-2xl p-3 border border-white/15">
+                    <div id="cd-hours" class="text-2xl sm:text-3xl font-extrabold text-amber-300">00</div>
+                    <div class="text-[11px] uppercase tracking-wider text-pink-100/80">Hours</div>
+                </div>
+                <div class="bg-white/10 rounded-2xl p-3 border border-white/15">
+                    <div id="cd-mins" class="text-2xl sm:text-3xl font-extrabold text-amber-300">00</div>
+                    <div class="text-[11px] uppercase tracking-wider text-pink-100/80">Mins</div>
+                </div>
+                <div class="bg-white/10 rounded-2xl p-3 border border-white/15">
+                    <div id="cd-secs" class="text-2xl sm:text-3xl font-extrabold text-amber-300">00</div>
+                    <div class="text-[11px] uppercase tracking-wider text-pink-100/80">Secs</div>
+                </div>
+            </div>
+
+            <!-- Your Arabic Message -->
+            <div class="glass-arabic-box rounded-2xl p-5 sm:p-6 space-y-3">
+                <p class="font-arabic text-lg sm:text-2xl text-amber-100 leading-loose font-bold text-center" dir="rtl">
+                    مهما حصل بيننا اعرف دايما ان انا دايما هفضل بحبك ودايما انت اختياري الاول والاخير يا سلمى وعارف برده ان انا كده كذلك بالنسبه لك ان شاء الله يعني ف اتمنى ان افضل في قلبك في سنه 2027 واعرفك ان الخمس سنين اللي فاتوا بجد كانوا احسن خمس سنين عدوا عليا في حياتي عشان وجودك جنبي، وجودك جنبي علمني حاجات كتير، علمني ازاي ابقى انسان كويس، علمني اتعامل مع الناس ازاي، علمني اهتم بنفسي، علمني بجد علمني ازاي احب لان انت اول حب ليا. معلش لو انا ساعات بضايقك غصب عني او بقول كلام يضايقك او اي حاجه زي كده حقك عليا انا اسف بجد والله بس صدقيني صدقيني ما بيكونش قصدي اقول اي حاجه. انت حبي الاول والاخير يا سلمى وهتفضلي دايما حبي الاول والاخير. ان شاء الله ربنا يكتبنا لبعض واسف بجد لو انا زعلتك في اي وقت او ضايقتك بكلامي واتمنى حبنا يدوم للأبد واتمنى اني افضل في قلبك على طول وان ربنا يكتبنا لبعض ان شاء الله. لاف يو سو ماتش. ❤️✨
+                </p>
+            </div>
+
+            <div class="pt-1">
+                <h2 class="font-cursive text-3xl text-pink-200 font-bold">
+                    Ready for another year &amp; 1/1 together? 🥂
+                </h2>
+                <p id="dodge-hint" class="text-xs text-amber-200/80 mt-1 h-4 italic opacity-0 transition-opacity">
+                    No skipping our midnight anniversary toast! 😉
+                </p>
+            </div>
+
+            <!-- Interactive Buttons -->
+            <div class="relative pt-2 pb-4 flex flex-col sm:flex-row items-center justify-center gap-4 min-h-[84px]">
+                <button id="celebrate-btn" onclick="celebrateNow()"
+                        class="glow-btn px-8 py-3.5 bg-gradient-to-r from-amber-400 via-rose-500 to-pink-500 text-white font-extrabold text-lg rounded-full flex items-center justify-center gap-2 w-full sm:w-auto z-20">
+                    <i class="fa-solid fa-champagne-glasses"></i> Happy Anniversary &amp; 2027! 🎉
+                </button>
+
+                <button id="dodge-btn"
+                        class="px-7 py-3.5 bg-white/15 hover:bg-white/25 text-pink-100 font-bold text-base rounded-full border border-white/25 w-full sm:w-auto sm:static z-30">
+                    Sleep Early 😴
+                </button>
+            </div>
+        </div>
+
+        <!-- CELEBRATION STATE -->
+        <div id="celebrate-view" class="hidden space-y-6 py-4">
+            <div class="text-6xl animate-bounce">🥂🎆❤️</div>
+            <h1 class="font-cursive text-5xl font-bold text-amber-300">
+                Happy 1/1, Salma!
+            </h1>
+            <div class="bg-white/10 rounded-2xl p-6 text-pink-50 space-y-3 border border-white/15">
+                <p class="text-lg font-bold text-amber-200">
+                    Anniversary &amp; 2027 wish locked in! I just got your ping. 📲
+                </p>
+                <p class="font-arabic text-xl font-bold text-amber-300 pt-1" dir="rtl">
+                    اتمنى حبنا يدوم للأبد واتمنى اني افضل في قلبك على طول وان ربنا يكتبنا لبعض ان شاء الله. ❤️✨
+                </p>
+            </div>
+            <button onclick="resetCelebrate()" class="px-6 py-2.5 bg-white/15 hover:bg-white/25 text-amber-200 font-bold text-sm rounded-full transition">
+                <i class="fa-solid fa-rotate-left mr-1"></i> Read Again
+            </button>
+        </div>
+    </main>
+
+    <script>
+        let audioEnabled = true;
+
+        function playFanfare() {
+            if (!audioEnabled) return;
+            try {
+                const synth = new Tone.PolySynth(Tone.Synth).toDestination();
+                synth.volume.value = -6;
+                const now = Tone.now();
+                synth.triggerAttackRelease(["C5", "E5", "G5", "C6"], "8n", now);
+                synth.triggerAttackRelease(["D5", "F#5", "A5", "D6"], "8n", now + 0.18);
+                synth.triggerAttackRelease(["E5", "G5", "B5", "E6"], "4n", now + 0.36);
+            } catch (e) {}
+        }
+
+        function playPop() {
+            if (!audioEnabled) return;
+            try {
+                const synth = new Tone.MembraneSynth().toDestination();
+                synth.volume.value = -12;
+                synth.triggerAttackRelease("A4", "16n");
+            } catch (e) {}
+        }
+
+        function toggleAudio() {
+            audioEnabled = !audioEnabled;
+            document.getElementById('sound-icon').className = audioEnabled
+                ? "fa-solid fa-volume-high"
+                : "fa-solid fa-volume-xmark";
+            document.getElementById('sound-label').innerText = audioEnabled ? "Sound On" : "Muted";
+        }
+
+        // Countdown to Jan 1, 2027 00:00:00 local time
+        const targetDate = new Date(2027, 0, 1, 0, 0, 0).getTime();
+        function updateCountdown() {
+            const diff = Math.max(0, targetDate - Date.now());
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const mins = Math.floor((diff / (1000 * 60)) % 60);
+            const secs = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('cd-days').innerText = String(days).padStart(2, '0');
+            document.getElementById('cd-hours').innerText = String(hours).padStart(2, '0');
+            document.getElementById('cd-mins').innerText = String(mins).padStart(2, '0');
+            document.getElementById('cd-secs').innerText = String(secs).padStart(2, '0');
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Floating sparks
+        function createSparks() {
+            const container = document.getElementById('spark-container');
+            const icons = ['🎆', '✨', '🎇', '🥂', '💛', '⭐'];
+            for (let i = 0; i < 22; i++) {
+                const el = document.createElement('div');
+                el.className = 'floating-spark';
+                el.innerText = icons[Math.floor(Math.random() * icons.length)];
+                el.style.fontSize = `${Math.random() * 1.1 + 0.85}rem`;
+                el.style.left = `${Math.random() * 100}%`;
+                el.style.animationDuration = `${Math.random() * 5 + 6}s`;
+                el.style.animationDelay = `${Math.random() * 5}s`;
+                container.appendChild(el);
+            }
+        }
+
+        // Dodging button
+        const dodgeBtn = document.getElementById('dodge-btn');
+        const dodgeHint = document.getElementById('dodge-hint');
+        const phrases = ["Too early to sleep! 😜", "Stay up with me! 🥂", "Nope! 🎇", "Try again! ✨"];
+
+        function dodgeButton() {
+            playPop();
+            dodgeHint.classList.remove('opacity-0');
+            dodgeBtn.innerText = phrases[Math.floor(Math.random() * phrases.length)];
+            dodgeBtn.style.position = 'fixed';
+
+            const pad = 24;
+            const maxX = Math.max(pad, window.innerWidth - dodgeBtn.offsetWidth - pad);
+            const maxY = Math.max(pad, window.innerHeight - dodgeBtn.offsetHeight - pad);
+
+            dodgeBtn.style.left = `${Math.floor(Math.random() * maxX)}px`;
+            dodgeBtn.style.top = `${Math.floor(Math.random() * maxY)}px`;
+        }
+
+        dodgeBtn.addEventListener('mouseenter', dodgeButton);
+        dodgeBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            dodgeButton();
+        }, { passive: false });
+
+        // Fireworks confetti
+        function launchFireworks() {
+            const end = Date.now() + 3500;
+            (function frame() {
+                confetti({
+                    particleCount: 5,
+                    angle: 60,
+                    spread: 65,
+                    origin: { x: 0, y: 0.7 },
+                    colors: ['#fbbf24', '#f472b6', '#ffffff', '#a855f7']
+                });
+                confetti({
+                    particleCount: 5,
+                    angle: 120,
+                    spread: 65,
+                    origin: { x: 1, y: 0.7 },
+                    colors: ['#fbbf24', '#f472b6', '#ffffff', '#a855f7']
+                });
+                if (Date.now() < end) requestAnimationFrame(frame);
+            })();
+        }
+
+        function celebrateNow() {
+            playFanfare();
+            document.getElementById('invite-view').classList.add('hidden');
+            document.getElementById('celebrate-view').classList.remove('hidden');
+            launchFireworks();
+
+            fetch("https://formspree.io/f/mppwdgqk", {
+                method: 'POST',
+                headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    message: "Salma celebrated 1/1 Anniversary & 2027! 🥂🎆",
+                    time: new Date().toLocaleString('en-US')
+                })
+            }).catch(() => {});
+        }
+
+        function resetCelebrate() {
+            dodgeBtn.style.position = 'static';
+            dodgeBtn.innerText = "Sleep Early 😴";
+            dodgeHint.classList.add('opacity-0');
+            document.getElementById('celebrate-view').classList.add('hidden');
+            document.getElementById('invite-view').classList.remove('hidden');
+        }
+
+        window.onload = createSparks;
+    </script>
+</body>
+</html>
